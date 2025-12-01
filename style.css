@@ -1,0 +1,592 @@
+/* RESET & FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* GLOBAL LAYOUT & FIXED BACKGROUND */
+html {
+    height: 100%;
+    /* Background utama diletakkan di HTML untuk fixed background yang mulus */
+    background: linear-gradient(180deg, #0077b6 0%, #48cae4 100%);
+    background-size: cover; 
+    background-attachment: fixed;
+    -webkit-text-size-adjust: 100%; 
+}
+
+body {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background: transparent; /* Background sudah di handle oleh html */
+}
+
+/* --- LAYOUT UTAMA --- */
+/* Layout Tengah (Untuk index.php/Login) */
+body.login-page{
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden; /* Mencegah scroll di halaman quiz/login */
+}
+
+/* Layout Dashboard (Untuk admin.php) */
+body.layout-dashboard {
+    /* Hanya mengatur padding global dan memastikan konten berada di tengah secara virtual */
+    padding: 20px; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Konten dimulai dari atas */
+    min-height: 100vh;
+}
+
+
+/* ======= REALISTIC SOAP BUBBLE (PARTICLES) ======= */
+.particles {
+    position: fixed;
+    inset: 0;
+    width: 100%; 
+    height: 100%; 
+    pointer-events: 
+    none; z-index: 1;
+}
+/* Style particles dan @keyframes rise tidak berubah */
+.particles span {
+    position: absolute; 
+    bottom: -100px; 
+    display: block; 
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05); 
+    border: 1.5px solid rgba(255, 255, 255, 0.6); 
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5), 0 0 15px rgba(255, 255, 255, 0.1); 
+    animation: rise infinite linear;
+}
+.particles span::after {
+    content: ''; 
+    position: absolute; 
+    top: 15%; 
+    left: 15%; 
+    width: 25%; 
+    height: 15%;
+    background: rgba(255, 255, 255, 0.9); border-radius: 50%; transform: rotate(-45deg); filter: blur(0.5px);
+}
+@keyframes rise {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+.particles span:nth-child(1) {
+    left:10%; width:80px; 
+    
+    height:80px; animation-duration:10s; 
+    animation-delay:0s;
+}
+.particles span:nth-child(2) {
+    left:20%; 
+    width:140px; 
+    height:140px; 
+    animation-duration:15s; 
+    animation-delay:2s;
+}
+.particles span:nth-child(3) {
+    left:35%; 
+    width:40px; 
+    height:40px; animation-duration:8s; 
+    animation-delay:4s;
+}
+.particles span:nth-child(4) {
+    left:50%; 
+    width:100px; 
+    height:100px; 
+    animation-duration:12s; 
+    animation-delay:1s;
+}
+.particles span:nth-child(5) {
+    left:65%; 
+    width:80px; 
+    height:80px; 
+    animation-duration:14s; 
+    animation-delay:3s;
+}
+.particles span:nth-child(6) {
+    left:80%;
+    width:120px; 
+    height:120px; 
+    animation-duration:18s; 
+    animation-delay:0s;
+}
+.particles span:nth-child(7) {
+    left:90%; 
+    width:50px; 
+    height:50px; 
+    animation-duration:9s; 
+    animation-delay:2.5s;
+}
+.particles span:nth-child(8) {
+    left:5%; width:90px; 
+    height:90px; 
+    animation-duration:16s; 
+    animation-delay:1s;
+}
+.particles span:nth-child(9) {
+    left:40%; width:30px; 
+    height:30px; 
+    animation-duration:7s; 
+    animation-delay:5s;
+}
+.particles span:nth-child(10) {
+    left:75%; width:110px; 
+    height:110px; 
+    animation-duration:19s; 
+    animation-delay:0.5s;
+}
+
+
+/* ======= CARD & FORM STYLING (LOGIN/QUIZ) ======= */
+.card {
+    background: rgba(255, 255, 255, 0.92); 
+    backdrop-filter: blur(8px); 
+    padding: 40px; 
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15); 
+    animation: fadeIn .8s ease;
+}
+@keyframes fadeIn {
+    from {
+        opacity:.2;
+        transform:translateY(20px)
+    } to {
+        opacity:1;transform:translateY(0)
+    }
+}
+
+/* 1. Card Login (index.php) */
+.card--login {
+    width: 90%; 
+    max-width: 420px;
+}
+.brand {
+    font-size:22px;
+    font-weight:700;
+    color:#0077b6;
+    text-align:center;
+    margin-bottom:8px;
+}
+.lead {
+    text-align:center;
+    color:#555;
+    margin-bottom:30px;
+    font-size:14px;
+    line-height:1.6;
+}
+.input-group { 
+    margin-bottom: 15px; 
+}
+.input-group label {
+    font-weight: 600; 
+    font-size: 13px; 
+    color: #444; 
+    display:block; 
+    margin-bottom: 6px;
+}
+input, select{ 
+    width:100%;
+    padding:14px 16px; 
+    border-radius:12px; 
+    border:1px solid #ccc; 
+    font-size:15px; 
+    transition:.25s; 
+    outline: none; 
+    background: #fff; 
+}
+input:focus, select:focus { 
+    border-color:#0077b6; 
+    box-shadow:0 0 0 4px rgba(0,119,182,.15); 
+}
+.small-note {
+    font-size:12px;
+    color:#777;
+    margin-top:30px;
+    text-align:center;
+}
+.small-note a {
+    text-decoration:none;
+    color:#0077b6;
+    font-weight:600;
+}
+
+/* TATA LETAK UTAMA & CARD */
+.page-center { 
+    width: 100%; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 10; 
+    position: relative; 
+}
+.card-quiz {
+    background: rgba(255, 255, 255, 0.92); 
+    backdrop-filter: blur(8px); 
+    width: 90%; 
+    max-width: 700px; /* Lebar lebih besar untuk kuis */
+    padding: 30px; 
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15); 
+    animation: fadeIn .8s ease;
+}
+@keyframes fadeIn{from{opacity:.2;transform:translateY(20px)} to{opacity:1;transform:translateY(0)}}
+
+/* GAYA SPESIFIK KUIS */
+.quiz-header h2 {
+    font-size: 1.8em;
+    color: #0077b6;
+    margin-bottom: 5px;
+}
+.quiz-header {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* Progress Bar */
+.progress {
+        height: 8px;
+        background: #e0e0e0;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 20px;
+}
+.progress-fill {
+        height: 100%;
+        background: #48cae4; /* Warna Progress Fill */
+        transition: width 0.3s ease;
+}
+
+/* Materi Section */
+.materi h3 {
+        text-align: center;
+        color: #023e8a;
+        margin-bottom: 20px;
+}
+.grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+}
+.card-mini {
+        padding: 15px;
+        border-radius: 10px;
+        background: #f0f8ff; /* Warna latar belakang ringan */
+        border: 1px solid #cce5ff;
+}
+.card-mini h4 {
+        color: #0077b6;
+        margin-bottom: 5px;
+}
+.card-mini p {
+        font-size: 0.9em;
+        color: #444;
+}
+.center { text-align: center; }
+
+/* Quiz Section */
+.hidden { display: none !important; }
+
+.question-card {
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        margin-bottom: 20px;
+}
+.question-card h3 {
+        color: #333;
+        margin-bottom: 15px;
+}
+
+.options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+}
+.option { /* Gaya untuk setiap pilihan jawaban (akan dibuat di JS) */
+        padding: 15px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #fff;
+        transition: background-color 0.2s, border-color 0.2s;
+}
+.option:hover {
+        background-color: #f7fcff;
+        border-color: #0077b6;
+}
+
+/* Quiz Actions */
+.quiz-actions {
+        display: flex;
+        justify-content: space-between;
+}
+.quiz-actions button {
+        flex: 1;
+        margin: 0 5px;
+}
+.quiz-actions button:first-child { margin-left: 0; }
+.quiz-actions button:last-child { margin-right: 0; }
+
+/* Tambahan */
+.option.selected {
+        background-color: #0077b6; /* Warna biru utama */
+        color: white;
+        border-color: #0077b6;
+        box-shadow: 0 2px 8px rgba(0, 119, 182, 0.3);
+}
+.option.selected:hover {
+        background-color: #023e8a; /* Warna hover sedikit lebih gelap */
+        color: white;
+}
+
+.top-actions {
+        display: flex;
+        justify-content: flex-start; /* Posisikan tombol di kiri atas */
+        margin-bottom: 10px;
+}
+.btn-small {
+        padding: 8px 15px;
+        font-size: 0.9em;
+}
+
+.nav-actions { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-top: 30px; 
+}
+.hidden { 
+    display: none !important; 
+}
+
+/* Score & Final Area */
+.score-final-area { 
+    text-align: 
+    center; 
+    padding: 30px 0; 
+}
+.score-final-area h2 { 
+    font-size: 36px; 
+    color: #023e8a; 
+    margin-bottom: 10px; 
+}
+.score-final-area p { 
+    font-size: 18px; 
+    color: #555; 
+    margin-bottom: 20px; 
+}
+.score-value { 
+    font-size: 60px; 
+    font-weight: 700; 
+    color: #0077b6; 
+    display: block; 
+    margin: 10px 0 20px 0; 
+}
+.score-value.fail { 
+    color: #f44336; 
+}
+
+
+/* ======= BUTTONS ======= */
+.btn-login {
+    width: 100%; 
+    margin-top: 10px; 
+}
+.btn-primary, .btn-secondary, .btn-ghost, .btn-success {
+    padding: 15px; 
+    border: none; 
+    border-radius: 12px; 
+    font-size: 16px;
+    font-weight: 600; 
+    letter-spacing: 0.5px; 
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, opacity .3s;
+    display: inline-block; 
+    text-align: center; 
+    text-decoration: none;
+}
+.btn-primary {
+    background:linear-gradient(135deg,#023e8a,#0077b6);
+    color:white;
+    box-shadow: 0 4px 15px rgba(0, 119, 182, 0.3);
+}
+.btn-primary:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(0,119,182,0.4);
+}
+.btn-primary:active {
+    transform:translateY(0);
+}
+
+.btn-secondary {
+    background-color: #f5f5f5;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.btn-secondary:hover {
+    background-color: #eee;
+}
+.btn-secondary:active {
+    transform: translateY(0); 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #0077b6;
+    border: 2px solid #0077b6;
+    padding: 13px 15px; /* Sesuaikan padding agar terlihat sejajar */
+    box-shadow: none;
+}
+.btn-ghost:hover {
+    background: rgba(0, 119, 182, 0.05);
+    transform: none;
+}
+.btn-ghost:disabled {
+    opacity: 0.5;
+    cursor: default;
+    border-color: #ccc;
+    color: #777;
+    background: transparent;
+}
+
+.btn-success {
+    background: transparent;
+    color: #03ec07;
+    border: 2px solid #03ec07;
+    padding: 13px 15px; /* Sesuaikan padding agar terlihat sejajar */
+    box-shadow: none;
+}
+.btn-success:hover {
+    background: rgba(42, 231, 64, 0.05);
+    transform: none;
+}
+
+/* ======= DASHBOARD TABLE STYLING (admin.php) ======= */
+.table-container {
+    overflow-x: auto; /* Mengaktifkan scroll horizontal jika tabel terlalu lebar */
+    margin-top: 20px;
+}
+
+table {
+    width: 100%; /* Tabel mengambil 100% lebar dari .table-container */
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    min-width: 700px; /* Pastikan tabel tidak terlalu sempit di layar kecil */
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f8f8f8;
+    color: #333;
+    font-weight: 600;
+}
+
+/* --- TRANSITION STYLES (LOADER) --- */
+.particles.hidden-on-transition { opacity: 0 !important; transition: opacity 0.3s ease; }
+.overlay{
+    position:fixed;inset:0; background: #e6f7ff; display:flex; flex-direction: column; justify-content:center; align-items:center;
+    opacity:0;visibility:hidden; transition: opacity .4s ease-in-out; z-index:9999;
+}
+.overlay.active{opacity:1;visibility:visible;}
+.transition-text {
+        font-size: 18px; font-weight: 600; color: #023e8a; margin-bottom: 25px; opacity: 0;
+        animation: textFadeIn 0.8s ease 0.2s forwards;
+}
+@keyframes textFadeIn { to { opacity: 1; } }
+.loader {
+    width: 50px; padding: 8px; aspect-ratio: 1; border-radius: 50%; background: #25b09b;
+    --_m: conic-gradient(#0000 10%,#000), linear-gradient(#000 0 0) content-box;
+    -webkit-mask: var(--_m); mask: var(--_m); -webkit-mask-composite: source-out; mask-composite: subtract;
+    animation: l3 1s infinite linear;
+}
+@keyframes l3 {to{transform: rotate(1turn)}}
+
+.detail-container {
+    display: grid;
+    gap: 20px;
+    padding: 10px;
+}
+
+.detail-item {
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.detail-item:hover {
+    transform: translateY(-2px);
+}
+
+.detail-item.correct {
+    background-color: #e6ffec; /* Hijau muda */
+    border: 1px solid #00c853; 
+}
+
+.detail-item.incorrect {
+    background-color: #ffe6e6; /* Merah muda */
+    border: 1px solid #ff1744;
+}
+
+/* --- Tambahan Style untuk Status TIDAK DIJAWAB --- */
+.detail-item.default {
+    background-color: #f0f0f0; /* Abu-abu netral */
+    border: 1px solid #ccc;
+}
+
+.question-text {
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.answer-info p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+
+.user-answer {
+    font-weight: 600;
+}
+
+.correct-answer {
+    font-weight: 600;
+    color: #00c853;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.status-badge.correct {
+    background-color: #00c853;
+    color: white;
+}
+
+.status-badge.incorrect {
+    background-color: #ff1744;
+    color: white;
+}
+
+.status-badge.default {
+    background-color: #999;
+    color: white;
+}
